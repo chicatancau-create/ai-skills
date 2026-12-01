@@ -32,7 +32,9 @@ LOG = os.path.join(STATE, "backup.log")
 MIN_INTERVAL = 600          # seconds between automatic attempts
 EXCLUDED = {
     "ai-skills": {"docx", "pdf", "pptx", "xlsx", "reverse-trace",
-                  "reverse-wechat-miniapp", "webapp-building"},
+                  "reverse-wechat-miniapp", "webapp-building",
+                  # 2026-12-01 并入、无 LICENSE，只留本机
+                  "obsidian", "processon-mindmap-generator"},
     "qoder-toolkit": {"web-kimi"},
 }
 env = dict(os.environ, GIT_TERMINAL_PROMPT="0")

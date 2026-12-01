@@ -157,3 +157,4 @@
 
 - [rule-video-editing-assets-and-outputs](rule-video-editing-assets-and-outputs.md)：用户长期规则（2026-11-28 m03336）——剪辑工具/素材/venv/模型/渲染中间产物全放 D 盘（`D:\AI-Tool-State\<任务>\`），**成品视频放 H 盘 `H:\视频\CopCut\<项目名>\`**（本机既有习惯，H 盘并无名为「剪映」「成品」的目录），拷完 MD5 双向一致后删原地 mp4，只留 ass/srt/timeline/audit/封面/片头片尾模板等可复用小资产；别误删 CapCut 草稿引用的源媒体与 `_env` venv。
 - [reference-capcut-not-jianying-paths](reference-capcut-not-jianying-paths.md)：本机**没装剪映**只装 CapCut 9.8.0.4213（`D:\CapCut\CapCut.exe`）；草稿库 `E:\CopCut\草稿\CapCut Drafts`、素材 `E:\剪影\素材\CapCut Materials`、预存 `E:\剪影\预存\JianyingPro Presets`、缓存全在 `%LOCALAPPDATA%\CapCut\User Data\Cache`、导出成片习惯落 `H:\视频\CopCut\`；JianyingHubMCP 存在不代表装了剪映。
+- [前端界面一律夜间友好配色](feedback-ui-night-friendly-dark.md) — 用户讨厌亮眼的白（2026-12-01）：所有 AI 产出的 UI 默认深蓝灰底+柔和浅灰字，禁大面积白底；不必死板暗色但要适合夜里看。
