@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """skill-router: 本机技能总路由。
 
-默认只有 skill-router + headroom 两个技能被 Agent 加载。
+默认只有 skill-router + headroom + team-mode + mode-creator 四个技能被 Agent 加载。
 本脚本负责「这次任务该用哪些技能」的判定与按需取用。
 
 用法（任何解释器都行，纯标准库）：
@@ -26,7 +26,7 @@ EXTRA_LIBS = [
     (r"D:\QoderToolkit", "qoder"),          # Junction -> D:\_整理\04-AI工具包\QoderToolkit
     (r"C:\Users\Admin\.cc-switch\skills", "cc-switch"),
 ]
-ALWAYS_ON = ["skill-router", "headroom"]
+ALWAYS_ON = ["skill-router", "headroom", "team-mode", "mode-creator"]
 CATALOG_JSON = os.path.join(HERE, "catalog.json")
 CATALOG_MD = os.path.join(HERE, "CATALOG.md")
 
@@ -75,8 +75,10 @@ TRIGGERS = {
     "tavily-search": ("Tavily LLM 优化网页搜索", ["tavily", "联网搜索", "查新闻", "检索资料"]),
     "find-skills": ("发现/安装可复用技能", ["有没有技能", "找个skill", "安装技能", "能力扩展"]),
     # --- 本机运维 / 环境 ---
-    "local-ai-handbook": ("本机《AI本地使用手册》检索入口（报错/乱码/超时先查）", ["手册", "报错", "乱码", "超时", "编码", "bom", "踩坑", "本机经验", "提权", "路由", "插件"]),
-    "windows-gui-control": ("操控 Windows GUI（截图/点按钮/快捷键），不抢用户前台", ["操控", "gui", "截图", "点按钮", "快捷键", "打开软件", "界面操作", "前台"]),
+    "local-ai-handbook": ("本机《AI本地使用手册》检索入口（报错/乱码/超时先查）", ["手册", "报错", "乱码", "超时", "编码", "bom", "踩坑", "本机经验", "提权", "路由", "插件",
+                                                                  "视频", "剪辑", "剪映", "capcut", "配音", "字幕", "背景音乐", "ffmpeg"]),
+    "windows-gui-control": ("操控 Windows GUI（截图/点按钮/快捷键），不抢用户前台", ["操控", "gui", "截图", "点按钮", "快捷键", "打开软件", "界面操作", "前台",
+                                                                     "剪映", "capcut", "草稿"]),
     "diagnose-windows-sandbox-acl": ("DSH 沙箱意外拒绝访问时，一条命令查路径及所有父目录并当场修好权限", ["拒绝访问", "access denied", "winerror 5", "权限", "acl", "沙箱", "sandbox", "读不到", "写不了", "workspace"]),
     "xd-authoring": ("生成/修改 Adobe XD .xd 文件与交互", ["xd", "adobe xd", "原型", "画板", "交互跳转", "课件xd"]),
     "vision-tool": ("本地视觉：看图/识字/对比图/分析截图（牧羊人 Qwen3.5-9B）", ["看图", "识别图片", "图中文字", "分析截图", "对比图片", "视觉", "识图"]),
@@ -100,7 +102,6 @@ TRIGGERS = {
     # --- 其他 ---
     "fullstack-dev": ("全栈后端架构与前后端联调指南", ["后端架构", "联调", "express", "crud", "实时应用", "服务层"]),
     "ios-application-dev": ("iOS 开发（UIKit/SnapKit/SwiftUI/HIG）", ["ios", "swift", "swiftui", "uikit", "snapkit", "iphone", "苹果"]),
-    "life-decision-guide": ("人生决策指南（Obsidian 上游库）", ["人生决策", "选择", "决策指南"]),
 }
 
 
@@ -293,12 +294,13 @@ def cmd_match(task):
         if score > 0:
             scored.append((score, r, hits))
     scored.sort(key=lambda x: -x[0])
-    if not scored:
+    # 噪声闸：没命中任何触发词/技能名的候选，只靠中文双字片段的偶然重合打分，
+    # 长句很容易凑出 2 分以上（如 6 个片段 ×0.35=2.1），所以这类候选要求 ≥3.0 分。
+    strong = [s for s in scored if s[0] >= 2.0 and (s[2] or s[0] >= 3.0)]
+    if not strong:
         print("没有命中任何技能。按通用能力直接做，不要强行套技能。")
         return
-    # 噪声闸：低于 2.0 分的多半是单字偶然命中，不要塞给模型。
-    strong = [s for s in scored if s[0] >= 2.0]
-    show = strong[:6] if strong else scored[:2]
+    show = strong[:6]
     print(f"任务: {task}\n")
     print("候选（按相关度，只读你真正需要的那几个）:")
     for score, r, hits in show:
@@ -306,8 +308,6 @@ def cmd_match(task):
         print(f"         read: {r['skill_md']}")
         if hits:
             print(f"         命中: {', '.join(hits[:8])}")
-    if not strong:
-        print("\n（相关度都很低，可能本次任务不需要任何技能。）")
     print("\n下一步：用文件读取工具打开上面需要的 SKILL.md，按它执行。")
     print("不要 pin，除非用户明确要求某技能长期常驻。")
 

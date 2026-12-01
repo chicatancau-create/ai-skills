@@ -1,13 +1,16 @@
 ---
 name: skill-router
-description: 本机技能总路由，默认必开。Use at the START of EVERY task on this machine, before deciding which skill or capability to use. 这台笔记本上所有 Agent 默认只加载 skill-router 与 headroom 两个技能，其余技能一律不加载。本技能负责判定「这次任务到底需要哪一个/哪几个技能」，然后按需直接读取对应的 SKILL.md。任何任务——写代码、做文档、表格、PPT、PDF、网页、逆向、钉钉、看图、操控 GUI、查本机踩坑、省 token——都先走这里。Do not load other skills by name; route through this skill first.
+description: 本机技能总路由，默认必开。Use at the START of EVERY task on this machine, before deciding which skill or capability to use. 这台笔记本上所有 Agent 默认只加载 skill-router、headroom、team-mode、mode-creator 四个技能，其余技能一律不加载。本技能负责判定「这次任务到底需要哪一个/哪几个技能」，然后按需直接读取对应的 SKILL.md。任何任务——写代码、做文档、表格、PPT、PDF、网页、逆向、钉钉、看图、操控 GUI、查本机踩坑、省 token——都先走这里。Do not load other skills by name; route through this skill first.
 ---
 
 # 技能总路由（skill-router）
 
 ## 这台机器的规矩
 
-**默认只开两个技能：`skill-router`（本技能）+ `headroom`（省 token）。其余全部关闭。**
+**默认开四个技能：`skill-router`（本技能）+ `headroom`（省 token）+ `team-mode`（团队协作模式）+ `mode-creator`（创造模式）。其余全部关闭。**
+后两个是用户 2026-12-01 指定常驻的：任务够大就按团队协作做，过程中缺技能就用创造模式自己造（见 `mode-creator` 的「自建技能的生命周期」）。
+（例外：`D:\Skills-active` 里还有一个 `seedmux-team`，是 Seedmux 自己装进默认窗口的真实目录，
+不在 `D:\Skills` 库里、也不进本路由索引；claude / DSH / opencode / workbuddy 会看到它，其他客户端看不到。2026-12-01 实测。）
 
 原因：本机装了 50 个技能，全量加载会让每次会话都背上几万 token 的技能说明书，
 模型负担大、还容易选错。所以改成「一个总路由 + 按需取用」。
@@ -116,6 +119,10 @@ python D:\Skills\skill-router\ops.py backup    # git 备份状态（backup now �
 上游 `moyucccx.top` 有间歇性挂起，超时会**在两跳之间随机出现**，重试即可。
 
 **判「headroom 到底有没有在省」只认 `ops.py savings`，不许用单发探针的 token 差值。**
+**2026-12-01 实测量级（别夸大）**：近 30 天全部转发输入省 1.6%、新进上下文省 7.2%（大头是 codex）；
+把一整段 296 条消息的 Claude Code 会话离线 `compress()` 一遍，221,678 → 199,087 tokens，省 10.2%。
+它是**有损压缩工具输出**（保留报错/首尾/离群行，重复行折叠），`Read`/`Grep`/`Skill` 等和 cat/sed/head 读文件命令按原字节保护，
+但 **PowerShell `Get-Content` 读文件不在保护名单里**。另外每跳多一次本地往返（实测首包 +约 4s）。
 三种「测出来是 0」但其实是正常的情况（都从源码核实过）：
 1. 单发冷请求 → cache 模式没有上一轮前缀，整段历史算 frozen prefix（`frozen=N`）。
 2. 工具名是 `read_file` 之类 → `HEADROOM_PROTECT_READS=1` 主动排除（`excluded_tool`），
@@ -181,6 +188,11 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 ### 必开（不用选，已经在）
 - `skill-router` — 本技能，任务路由
 - `headroom` — 省 token：压缩送进 LLM 的工具输出/日志/JSON（发送省，不是输出省）
+- `team-mode` — **团队协作模式**：主代理拆解任务 → 委派有边界的子任务 → 审核返回的证据 → 统一交付（含任务板脚本，可接 Agent 子代理 / 团队面板 / seedmux-team / 单线程降级）
+- `mode-creator` — **创造模式**：造新的工作模式或技能并登记到本路由；Agent 自建技能的试用 / 留用 / 清退也归它管
+
+### 自建技能（Agent 在工作中自己造的，由 mode-creator 管理）
+- 不在本文件逐条登记，`router.py list` 能看到；试用 / 留用 / 清退状态看台账 `D:\AI-Tool-State\mode-creator\ledger.json`（`skill_life.py list`）。
 
 ### 文档 / 办公
 - `docx` — Word .docx/.dotx 读写编辑
@@ -221,16 +233,12 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - `dws` — 钉钉全套（表格/日程/通讯录/审批/考勤/文档/云盘/邮箱/听记）
 
 ### 本机运维 / 环境
-- `local-ai-handbook` — 《AI本地使用手册》检索入口（报错/乱码/超时/提权/路由先查）
-- `windows-gui-control` — 操控 GUI（截图/点按钮/快捷键），**不抢用户前台**
+- `local-ai-handbook` — 《AI本地使用手册》检索入口（报错/乱码/超时/提权/路由先查；**视频剪辑/CapCut/配音/字幕的本机流程与踩坑也在这里**）
+- `windows-gui-control` — 操控 GUI（截图/点按钮/快捷键），**不抢用户前台**（CapCut 是 CEF 渲染，截图全黑、UIA 0 元素，只能做到打开/定位窗口）
 - `xd-authoring` — 生成/修改 Adobe XD .xd 与交互
 - `vision-tool` — 本地视觉：看图/识字/对比图/分析截图
 - `obsidian-vault-validation` — Obsidian 学习库结构改动后校验
 - `diagnose-windows-sandbox-acl` — DSH 沙箱「拒绝访问/读不到/写不了」时查并修 ACL
-
-### 工作模式（说出模式名就按对应流程工作）
-- `team-mode` — **团队协作模式**：主代理拆解任务 → 委派有边界的子任务 → 审核返回的证据 → 统一交付（含任务板脚本，可接 Agent 子代理 / 团队面板 / seedmux-team / 单线程降级）
-- `mode-creator` — **创造模式**：把一种工作方式定制成新的 `<名字>-mode` 技能并自动登记到本路由
 
 ### 技能自身 / 流程
 - `requirement-translator` — 模糊口语需求 → 结构化可执行规格 → `barry-liu-888-requirement-translator`

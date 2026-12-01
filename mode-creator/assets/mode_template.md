@@ -3,6 +3,7 @@ name: {slug}
 description: {title}。{brief}。用户说「{trigger_text}」时使用。
 brief: {title}：{brief}
 triggers: {triggers}
+origin: mode-creator {date}（{owner}）
 ---
 
 # {title}（{slug}）

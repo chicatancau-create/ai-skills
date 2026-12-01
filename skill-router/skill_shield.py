@@ -37,7 +37,7 @@ LIB = r"D:\Skills"
 ACTIVE = r"D:\Skills-active"
 MIRROR = r"D:\Skills-mirror"
 ZIPDIR = "G:\\AIrenwu\\03_\u5907\u4efd\\_backup\\skill-shield"
-PROTECTED = ["headroom", "skill-router"]
+PROTECTED = ["headroom", "skill-router", "team-mode", "mode-creator"]
 STATE = os.path.join(os.environ.get("AI_SHARED_SKILLS_STATE_DIR", r"D:\\AI-Tool-State"),
                      "wire-guard")
 LOG = os.path.join(STATE, "shield.log")
@@ -110,7 +110,7 @@ def tick(verbose=True):
             except OSError as e:
                 actions.append("MIRROR FAILED %s\\%s: %s" % (name, rel, e))
 
-    # 3. the default window must always expose both skills
+    # 3. the default window must always expose every protected skill
     try:
         os.makedirs(ACTIVE, exist_ok=True)
         for name in PROTECTED:

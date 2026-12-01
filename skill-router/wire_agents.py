@@ -11,7 +11,7 @@ LIB = r"D:\Skills"
 ACTIVE = r"D:\Skills-active"
 BACKUP = r"G:\AIrenwu\03_备份\_backup"
 STAMP = time.strftime("%Y%m%d-%H%M%S")
-ALWAYS = ["headroom", "skill-router"]
+ALWAYS = ["headroom", "skill-router", "team-mode", "mode-creator"]
 
 log = []
 def say(*a):
@@ -63,7 +63,7 @@ def zip_backup(paths, tag):
     say(f"  BACKUP {zp} ({n} files)")
 
 # ------------------------------------------------------------------ C1 active window
-say("=== C1. build D:\\Skills-active (only 2 skills) ===")
+say("=== C1. build D:\\Skills-active (only the always-on skills) ===")
 if not os.path.isdir(ACTIVE):
     say(f"  MKDIR {ACTIVE}")
     if APPLY: os.makedirs(ACTIVE, exist_ok=True)
