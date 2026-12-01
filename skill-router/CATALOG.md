@@ -37,7 +37,7 @@
 | `landing-page-design` | 落地页/营销页完整系统：结构+转化文案+视觉令牌+动效（滚动揭示、逐词点亮） | `D:\Skills\landing-page-design\SKILL.md` |
 | `local-ai-handbook` | 本机《AI本地使用手册》检索入口（报错/乱码/超时先查） | `D:\Skills\local-ai-handbook\SKILL.md` |
 | `localstorage-data-shape-seeding` | 按真实数据形状给 localStorage 播种 | `D:\Skills\localstorage-data-shape-seeding\SKILL.md` |
-| `mode-creator` | 创造模式：把一种工作方式定制成可复用的模式技能并登记 | `D:\Skills\mode-creator\SKILL.md` |
+| `mode-creator` | 创造模式：造新模式 / 新技能，并管理 Agent 自建技能的试用、留用、清退 | `D:\Skills\mode-creator\SKILL.md` |
 | `obsidian-vault-validation` | Obsidian 学习库结构/路由改动后校验 | `D:\Skills\obsidian-vault-validation\SKILL.md` |
 | `pdf` | PDF 读取/提取/合并/拆分/表单/OCR | `D:\Skills\pdf\SKILL.md` |
 | `ppt-master` | PPT 母版/批量生成与归属校验（Qoder 工具箱） | `D:\Skills\ppt-master\SKILL.md` |
