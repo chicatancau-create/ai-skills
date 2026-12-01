@@ -75,6 +75,7 @@ description: 本机（这台 Windows）《AI本地使用手册》（G:\AIrenwu\�
 | xlsx 在 Excel 里行高被裁字、文字重叠 | `踩坑-openpyxl写的xlsx在Excel里行高被裁字.md` |
 | Excel 打不开整本 xlsx、报 `0x800A03EC` | `踩坑-xlsx字符串以等号开头致Excel打不开簿.md` |
 | Windows 新窗口居中、托盘图标取证、DPI-aware | `规则-Windows新窗口默认居中只能常驻监视器.md`、`踩坑-Win11托盘图标在独立溢出窗口且取证须先设DPI-aware.md` |
+| 双击 .bat 报 `'某字' is not recognized`、批处理里中文脚本名被拆成多个命令、或 .bat 里出现 `'EVEL"' is not recognized` 截断行 | `03-通用/03-调试与验证/踩坑-中文文件名bat在chcp65001下被逐字拆开且LF结尾会截断行.md`（`verified`：中文**文件名**在 `chcp 65001` 后被 cmd 逐字拆 token，且 `.bat` 若以 LF 结尾会在怪位置断行。修法＝被调用脚本改 ASCII 名、用 `[System.IO.File]::WriteAllBytes` 写 CRLF、桌面入口改用 `.lnk` 快捷方式） |
 | 脚本驱动 MSVC / vcvars / qt-cmake | `踩坑-脚本驱动MSVC时vcvars传参与qt-cmake不透传build.md` |
 | 缩放/适配后窗口或控件"该缩的没缩"，框比原图大就原样返回 | `踩坑-同一函数既当不放大守卫又当按框缩放致该缩的不缩.md` |
 | 休眠/关机收尾窗口里 taskkill /F 杀不掉进程，代理软件残留 | `踩坑-休眠挂起窗口内taskkill子进程杀不掉进程致代理残留.md` |
