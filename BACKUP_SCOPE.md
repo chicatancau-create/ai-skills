@@ -14,6 +14,8 @@
 | `reverse-trace` | 包内无 LICENSE，上游许可未知；自带 PROVENANCE 限定仅本机自用 | `PROVENANCE.md`：「许可证：**包内没有 LICENSE / LICENSE.txt**，上游许可状态未知」「用途限定：**仅本机学习与自用**。不二次分发、不对外交付」 |
 | `reverse-wechat-miniapp` | 同上 | 同上 |
 | `webapp-building` | **泄露的 Kimi 产品技能，没有任何使用许可** | 与 `D:\QoderToolkit\web-kimi` 逐文件 sha256 比对：**175 个文件中 173 个字节相同**；web-kimi 的 `PROVENANCE.md` 记来源为 `QvvvvvvQ/skills_leaks`，上游 README 声明「版权及知识产权归属原公司，**没有任何使用许可**」「不要二次分发、不要公开传播」 |
+| `obsidian` | 包内无 LICENSE，上游许可未知（2026-12-01 从 `E:\cc-haha\skills` 并入） | frontmatter 只有 `homepage: https://help.obsidian.md` 与 clawdbot 安装元数据，无许可声明；按 `reverse-trace` 同口径只留本机 |
+| `processon-mindmap-generator` | 包内无 LICENSE，上游许可未知（2026-12-01 并入） | `author: ProcessOn`、`_meta.json` 为技能市场发布元数据，无许可声明；上游安装源 `github.com/processonai/processon-skills` |
 
 QoderToolkit 仓库另排除 **`web-kimi`**（同一条泄露来源）。2026-11-25 起，QoderToolkit 的其余 **9 个技能**（含 MIT 的 `ppt-master`、`web-taste`）已字节级迁入本库并纳入远端备份；**只有 `web-kimi` 留在原库 `D:\QoderToolkit\web-kimi`，不进本仓库**。
 
@@ -33,6 +35,8 @@ QoderToolkit 仓库另排除 **`web-kimi`**（同一条泄露来源）。2026-11
 | `docx` / `pdf` / `pptx` / `xlsx` | 由 Anthropic 官方服务 / OpenClaw 预装渠道重新安装（本机记录：`.clawx-preinstalled.json`，slug 同名，装入时间 2026-08-11，version 是上游 commit hash） |
 | `reverse-trace` / `reverse-wechat-miniapp` | 本机原始下载包 `H:\下载\06-skill-mcp-3.0\trace（skill）.zip` 与 `wechat-miniapp-reverse(小程序逆向skill).zip` |
 | `webapp-building` / `web-kimi` | 上游 `QvvvvvvQ/skills_leaks`（随时可能被 takedown）；本地另有 `D:\QoderToolkit\web-kimi` 一份 |
+| `obsidian` | OpenClaw/clawhub 技能市场同名技能（需 `obsidian-cli`） |
+| `processon-mindmap-generator` | `npx skills add https://github.com/processonai/processon-skills.git --skill processon-mindmap-generator` |
 
 ## 四、其余技能的许可状态
 

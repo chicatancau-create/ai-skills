@@ -102,6 +102,21 @@ TRIGGERS = {
     # --- 其他 ---
     "fullstack-dev": ("全栈后端架构与前后端联调指南", ["后端架构", "联调", "express", "crud", "实时应用", "服务层"]),
     "ios-application-dev": ("iOS 开发（UIKit/SnapKit/SwiftUI/HIG）", ["ios", "swift", "swiftui", "uikit", "snapkit", "iphone", "苹果"]),
+    # --- 2026-12-01 用户新装（原在 E:\cc-haha\skills，并入总闸后不再单独常驻）---
+    "dev-guard": ("开发总闸：改现有代码/修 bug/加功能/重构的全流程把关（改前拷问+验收清单+台账）→ 目录 code-review93",
+                  ["改一下", "修个bug", "修bug", "修一下", "加个功能", "升级功能", "改个需求", "重构一下",
+                   "大改", "新功能", "开个新版本", "没改好", "改代码"]),
+    "dev-expert": ("编程专家：Java/PHP/小程序/CMS 全栈项目、Bug 根因诊断、代码生成与审查、Spec 驱动、MySQL",
+                   ["编程专家", "java", "php", "cms", "二次开发", "mysql", "mariadb", "bug诊断", "根因",
+                    "代码生成", "技术选型", "spec", "知识图谱", "威胁建模"]),
+    "code-mentor": ("编程导师：讲解概念、带练算法、逐步引导调试、代码点评（教学向）",
+                    ["学编程", "教我", "讲解", "入门", "算法题", "刷题", "面试题", "设计模式", "编程练习", "看不懂"]),
+    "libai-skill": ("李白：中文文本去 AI 味润色（检测+分层改写+质控）→ 目录 libai",
+                    ["去ai味", "去ai化", "ai味", "润色", "改写", "降ai率", "像人写的", "文笔", "通顺"]),
+    "obsidian": ("Obsidian 笔记库读写与 obsidian-cli 自动化（本机未装 obsidian-cli，只能直接读写 md）",
+                 ["obsidian", "笔记库", "双链", "obsidian-cli"]),
+    "processon-mindmap-generator": ("ProcessOn 思维导图/逻辑图/鱼骨图/时间轴/组织结构图生成（内容会发到 smart.processon.com 在线接口）",
+                                    ["思维导图", "脑图", "mindmap", "鱼骨图", "组织结构图", "时间轴", "逻辑图", "processon", "知识梳理"]),
 }
 
 
@@ -406,7 +421,8 @@ def cmd_doctor():
                      "sickn33-frontend-slides": "frontend-slides",
                      "barry-liu-888-requirement-translator": "requirement-translator",
                      "barnhardt-enterprises-inc-checkpoint": "checkpoint",
-                     "brave-web-search": "web-search"}
+                     "brave-web-search": "web-search",
+                     "code-review93": "dev-guard", "libai": "libai-skill"}
             if known.get(r["dir"]) != r["name"]:
                 problems.append(f"目录名与 name 不一致: {r['dir']} vs {r['name']}")
     for root, tag in EXTRA_LIBS:

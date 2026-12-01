@@ -181,7 +181,7 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - **报错/超时/乱码/命令失败先查 `local-ai-handbook`**，这台机器基本都踩过并记了。
 - 逆向类技能（`spider-king`、`wechat-miniapp-reverse`）**只对已授权目标使用**。
 
-## 技能索引（55 个）
+## 技能索引（61 个）
 
 格式：`技能名` — 用途 → 目录（目录与技能名不同时才标出）
 
@@ -247,6 +247,14 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - `find-skills` — 发现/安装可复用技能
 - `self-improving-agent` — 记录错误/纠正/经验
 - `checkpoint` — 存进度进 memory-keeper 防丢 → `barnhardt-enterprises-inc-checkpoint`
+
+### 编程把关 / 教学 / 写作 / 笔记（2026-12-01 用户新装，从 `E:\cc-haha\skills` 并入本库，不再单独常驻）
+- `dev-guard` — **开发总闸**：改现有代码、修 bug、加功能、重构的全流程把关（改前拷问 + 验收清单 + 台账 `变更.md`）→ `code-review93`（MIT）
+- `dev-expert` — 编程专家：Java/PHP/小程序/CMS 全栈、Bug 根因诊断、代码生成与审查、Spec 驱动（GPL-3.0；自带 `hooks/` 未安装，要用先读 `hooks/install_hooks.py`）
+- `code-mentor` — 编程导师：讲概念、带练算法、引导调试（MIT，教学向，不用于直接交付代码）
+- `libai-skill` — 李白：中文文本去 AI 味润色 → `libai`（GPL-3.0）
+- `obsidian` — Obsidian 笔记库与 obsidian-cli（**本机未装 obsidian-cli**，只能直接读写 md；无 LICENSE，不推远端）
+- `processon-mindmap-generator` — ProcessOn 思维导图/鱼骨图/时间轴等（**内容会发到 `smart.processon.com`**，隐私材料别用；无 LICENSE，不推远端）
 
 ### 逆向（仅授权目标）
 - `spider-king` — 纯 Web 协议逆向 → 无浏览器 Python 采集器 → `reverse-trace`
