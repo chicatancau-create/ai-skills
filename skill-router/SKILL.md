@@ -1,16 +1,17 @@
 ---
 name: skill-router
-description: 本机技能总路由，默认必开。Use at the START of EVERY task on this machine, before deciding which skill or capability to use. 这台笔记本上所有 Agent 默认只加载 skill-router、headroom、team-mode、mode-creator 四个技能，其余技能一律不加载。本技能负责判定「这次任务到底需要哪一个/哪几个技能」，然后按需直接读取对应的 SKILL.md。任何任务——写代码、做文档、表格、PPT、PDF、网页、逆向、钉钉、看图、操控 GUI、查本机踩坑、省 token——都先走这里。Do not load other skills by name; route through this skill first.
+description: 本机技能总路由（技能检测总闸），默认必开。Use at the START of EVERY task on this machine, before deciding which skill or capability to use. 这台笔记本上所有 Agent 默认只加载 skill-router 与 headroom 两个技能，其余 60 多个特定场景技能（含团队协作 team-mode、创造模式 mode-creator、seedmux-team、编程把关、润色、思维导图、Obsidian 等）一律收在本总闸里不单独加载。本技能负责判定「这次任务到底需要哪一个/哪几个技能」，然后按需直接读取对应的 SKILL.md。任何任务——写代码、改 bug、做文档、表格、PPT、PDF、网页、视频剪辑、逆向、钉钉、看图、操控 GUI、多代理协作、查本机踩坑、省 token——都先走这里。Do not load other skills by name; route through this skill first.
 ---
 
 # 技能总路由（skill-router）
 
 ## 这台机器的规矩
 
-**默认开四个技能：`skill-router`（本技能）+ `headroom`（省 token）+ `team-mode`（团队协作模式）+ `mode-creator`（创造模式）。其余全部关闭。**
-后两个是用户 2026-12-01 指定常驻的：任务够大就按团队协作做，过程中缺技能就用创造模式自己造（见 `mode-creator` 的「自建技能的生命周期」）。
-（例外：`D:\Skills-active` 里还有一个 `seedmux-team`，是 Seedmux 自己装进默认窗口的真实目录，
-不在 `D:\Skills` 库里、也不进本路由索引；claude / DSH / opencode / workbuddy 会看到它，其他客户端看不到。2026-12-01 实测。）
+**默认只开两个技能：`skill-router`（本技能，技能检测总闸）+ `headroom`（省 token）。其余全部关闭，统一经本总闸按需取用。**
+2026-12-01 用户定：**凡是只在特定场景才用的技能，一律放进总闸**，不在客户端技能列表里单独铺开。
+`team-mode`、`mode-creator`、`seedmux-team` 因此也从默认窗口收了进来：任务够大（≥3 个可并行交付物）时，
+先用 `router.py match` 或下面的索引找到 `team-mode`，读它的 SKILL.md 再按团队协作做；需要造新技能时同理取用 `mode-creator`。
+（`seedmux-team` 是 Seedmux 随程序分发的，Seedmux 升级时可能把它重新装回 `~/.claude/skills`；若再出现，按本规矩移回 `D:\Skills\seedmux-team`。）
 
 原因：本机装了 50 个技能，全量加载会让每次会话都背上几万 token 的技能说明书，
 模型负担大、还容易选错。所以改成「一个总路由 + 按需取用」。
@@ -181,15 +182,18 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - **报错/超时/乱码/命令失败先查 `local-ai-handbook`**，这台机器基本都踩过并记了。
 - 逆向类技能（`spider-king`、`wechat-miniapp-reverse`）**只对已授权目标使用**。
 
-## 技能索引（61 个）
+## 技能索引（62 个）
 
 格式：`技能名` — 用途 → 目录（目录与技能名不同时才标出）
 
 ### 必开（不用选，已经在）
-- `skill-router` — 本技能，任务路由
+- `skill-router` — 本技能，任务路由（技能检测总闸）
 - `headroom` — 省 token：压缩送进 LLM 的工具输出/日志/JSON（发送省，不是输出省）
-- `team-mode` — **团队协作模式**：主代理拆解任务 → 委派有边界的子任务 → 审核返回的证据 → 统一交付（含任务板脚本，可接 Agent 子代理 / 团队面板 / seedmux-team / 单线程降级）
+
+### 工作模式 / 多代理协作（2026-12-01 起不再常驻，按需取用）
+- `team-mode` — **团队协作模式**：主代理拆解任务 → 委派有边界的子任务 → 审核返回的证据 → 统一交付（含任务板脚本，可接 Agent 子代理 / 团队面板 / seedmux-team / 单线程降级）。任务有 ≥3 个可并行交付物时主动读它
 - `mode-creator` — **创造模式**：造新的工作模式或技能并登记到本路由；Agent 自建技能的试用 / 留用 / 清退也归它管
+- `seedmux-team` — 在 Seedmux 里开 Claude/Codex/Grok/OpenCode/Kimi/agy 真实 pane 派活、收回执、组织圆桌（Seedmux 随程序分发，无 LICENSE，不推远端）
 
 ### 自建技能（Agent 在工作中自己造的，由 mode-creator 管理）
 - 不在本文件逐条登记，`router.py list` 能看到；试用 / 留用 / 清退状态看台账 `D:\AI-Tool-State\mode-creator\ledger.json`（`skill_life.py list`）。
@@ -253,7 +257,7 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - `dev-expert` — 编程专家：Java/PHP/小程序/CMS 全栈、Bug 根因诊断、代码生成与审查、Spec 驱动（GPL-3.0；自带 `hooks/` 未安装，要用先读 `hooks/install_hooks.py`）
 - `code-mentor` — 编程导师：讲概念、带练算法、引导调试（MIT，教学向，不用于直接交付代码）
 - `libai-skill` — 李白：中文文本去 AI 味润色 → `libai`（GPL-3.0）
-- `obsidian` — Obsidian 笔记库与 obsidian-cli（**本机未装 obsidian-cli**，只能直接读写 md；无 LICENSE，不推远端）
+- `obsidian` — Obsidian 笔记库与 obsidian-cli（**已装 notesmd-cli v0.3.9，`obsidian-cli` 同名可用，默认库 `E:\OBsidian`**；无 LICENSE，不推远端）
 - `processon-mindmap-generator` — ProcessOn 思维导图/鱼骨图/时间轴等（**内容会发到 `smart.processon.com`**，隐私材料别用；无 LICENSE，不推远端）
 
 ### 逆向（仅授权目标）

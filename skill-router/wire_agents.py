@@ -11,7 +11,7 @@ LIB = r"D:\Skills"
 ACTIVE = r"D:\Skills-active"
 BACKUP = r"G:\AIrenwu\03_备份\_backup"
 STAMP = time.strftime("%Y%m%d-%H%M%S")
-ALWAYS = ["headroom", "skill-router", "team-mode", "mode-creator"]
+ALWAYS = ["headroom", "skill-router"]
 
 log = []
 def say(*a):

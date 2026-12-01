@@ -37,7 +37,7 @@ LIB = r"D:\Skills"
 ACTIVE = r"D:\Skills-active"
 MIRROR = r"D:\Skills-mirror"
 ZIPDIR = "G:\\AIrenwu\\03_\u5907\u4efd\\_backup\\skill-shield"
-PROTECTED = ["headroom", "skill-router", "team-mode", "mode-creator"]
+PROTECTED = ["headroom", "skill-router"]
 STATE = os.path.join(os.environ.get("AI_SHARED_SKILLS_STATE_DIR", r"D:\\AI-Tool-State"),
                      "wire-guard")
 LOG = os.path.join(STATE, "shield.log")

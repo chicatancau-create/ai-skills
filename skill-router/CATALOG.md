@@ -1,6 +1,6 @@
 # 技能总索引（由 router.py sync 生成，勿手改）
 
-共 61 个技能。默认只加载 `skill-router` + `headroom`。
+共 62 个技能。默认只加载 `skill-router` + `headroom`。
 需要哪个就 **直接 read 它的 SKILL.md**，不要试图把它当工具调用。
 
 | name | 用途 | SKILL.md |
@@ -42,7 +42,7 @@
 | `local-ai-handbook` | 本机《AI本地使用手册》检索入口（报错/乱码/超时先查） | `D:\Skills\local-ai-handbook\SKILL.md` |
 | `localstorage-data-shape-seeding` | 按真实数据形状给 localStorage 播种 | `D:\Skills\localstorage-data-shape-seeding\SKILL.md` |
 | `mode-creator` | 创造模式：造新模式 / 新技能，并管理 Agent 自建技能的试用、留用、清退 | `D:\Skills\mode-creator\SKILL.md` |
-| `obsidian` | Obsidian 笔记库读写与 obsidian-cli 自动化（本机未装 obsidian-cli，只能直接读写 md） | `D:\Skills\obsidian\SKILL.md` |
+| `obsidian` | Obsidian 笔记库读写与 obsidian-cli（=notesmd-cli v0.3.9，已装，默认库 E:\OBsidian） | `D:\Skills\obsidian\SKILL.md` |
 | `obsidian-vault-validation` | Obsidian 学习库结构/路由改动后校验 | `D:\Skills\obsidian-vault-validation\SKILL.md` |
 | `pdf` | PDF 读取/提取/合并/拆分/表单/OCR | `D:\Skills\pdf\SKILL.md` |
 | `ppt-master` | PPT 母版/批量生成与归属校验（Qoder 工具箱） | `D:\Skills\ppt-master\SKILL.md` |
@@ -50,6 +50,7 @@
 | `processon-mindmap-generator` | ProcessOn 思维导图/逻辑图/鱼骨图/时间轴/组织结构图生成（内容会发到 smart.processon.com 在线接口） | `D:\Skills\processon-mindmap-generator\SKILL.md` |
 | `qoder-toolkit` | Qoder 工具箱总入口（本机硬规则 + 路由） | `D:\Skills\qoder-toolkit\SKILL.md` |
 | `requirement-translator` | 把模糊口语需求转成结构化可执行规格 | `D:\Skills\barry-liu-888-requirement-translator\SKILL.md` |
+| `seedmux-team` | Seedmux 多 pane 协作：开 Claude/Codex/Grok/OpenCode/Kimi/agy 真实 pane 派活、收回执、圆桌讨论（需在 Seedmux 内） | `D:\Skills\seedmux-team\SKILL.md` |
 | `self-improving-agent` | 记录错误/纠正/经验，持续改进 | `D:\Skills\self-improving-agent\SKILL.md` |
 | `skill-creator` | 创建/更新技能的规范指南 | `D:\Skills\skill-creator\SKILL.md` |
 | `skill-router` | 技能总路由：判定本次任务该开哪些技能 | `D:\Skills\skill-router\SKILL.md` |

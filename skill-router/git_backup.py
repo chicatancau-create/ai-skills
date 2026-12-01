@@ -34,7 +34,7 @@ EXCLUDED = {
     "ai-skills": {"docx", "pdf", "pptx", "xlsx", "reverse-trace",
                   "reverse-wechat-miniapp", "webapp-building",
                   # 2026-12-01 并入、无 LICENSE，只留本机
-                  "obsidian", "processon-mindmap-generator"},
+                  "obsidian", "processon-mindmap-generator", "seedmux-team"},
     "qoder-toolkit": {"web-kimi"},
 }
 env = dict(os.environ, GIT_TERMINAL_PROMPT="0")

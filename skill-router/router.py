@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """skill-router: 本机技能总路由。
 
-默认只有 skill-router + headroom + team-mode + mode-creator 四个技能被 Agent 加载。
+默认只有 skill-router + headroom 两个技能被 Agent 加载（2026-12-01 用户定：特定场景技能一律进总闸按需取用）。
 本脚本负责「这次任务该用哪些技能」的判定与按需取用。
 
 用法（任何解释器都行，纯标准库）：
@@ -26,7 +26,7 @@ EXTRA_LIBS = [
     (r"D:\QoderToolkit", "qoder"),          # Junction -> D:\_整理\04-AI工具包\QoderToolkit
     (r"C:\Users\Admin\.cc-switch\skills", "cc-switch"),
 ]
-ALWAYS_ON = ["skill-router", "headroom", "team-mode", "mode-creator"]
+ALWAYS_ON = ["skill-router", "headroom"]
 CATALOG_JSON = os.path.join(HERE, "catalog.json")
 CATALOG_MD = os.path.join(HERE, "CATALOG.md")
 
@@ -113,10 +113,13 @@ TRIGGERS = {
                     ["学编程", "教我", "讲解", "入门", "算法题", "刷题", "面试题", "设计模式", "编程练习", "看不懂"]),
     "libai-skill": ("李白：中文文本去 AI 味润色（检测+分层改写+质控）→ 目录 libai",
                     ["去ai味", "去ai化", "ai味", "润色", "改写", "降ai率", "像人写的", "文笔", "通顺"]),
-    "obsidian": ("Obsidian 笔记库读写与 obsidian-cli 自动化（本机未装 obsidian-cli，只能直接读写 md）",
-                 ["obsidian", "笔记库", "双链", "obsidian-cli"]),
+    "obsidian": ("Obsidian 笔记库读写与 obsidian-cli（=notesmd-cli v0.3.9，已装，默认库 E:\\OBsidian）",
+                 ["obsidian", "笔记库", "双链", "obsidian-cli", "notesmd"]),
     "processon-mindmap-generator": ("ProcessOn 思维导图/逻辑图/鱼骨图/时间轴/组织结构图生成（内容会发到 smart.processon.com 在线接口）",
                                     ["思维导图", "脑图", "mindmap", "鱼骨图", "组织结构图", "时间轴", "逻辑图", "processon", "知识梳理"]),
+    # --- 2026-12-01 从默认窗口收进总闸（team-mode / mode-creator 的触发词写在各自 frontmatter）---
+    "seedmux-team": ("Seedmux 多 pane 协作：开 Claude/Codex/Grok/OpenCode/Kimi/agy 真实 pane 派活、收回执、圆桌讨论（需在 Seedmux 内）",
+                     ["seedmux", "smx-team", "开agent", "开个agent", "开pane", "pane", "圆桌", "组team", "回执", "工单"]),
 }
 
 
