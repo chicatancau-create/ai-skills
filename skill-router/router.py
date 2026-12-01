@@ -152,6 +152,30 @@ def parse_fm(path):
     return name, desc
 
 
+def parse_extra(path):
+    """读 frontmatter 里可选的 brief / triggers（单行，triggers 逗号分隔）。
+    给不在 TRIGGERS 字典里的技能（如创造模式生成的模式）自助登记用。"""
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
+            txt = f.read()
+    except OSError:
+        return None, []
+    end = txt.find("\n---", 3) if txt.startswith("---") else -1
+    if end < 0:
+        return None, []
+    brief, trig = None, []
+    for line in txt[3:end].splitlines():
+        m = re.match(r"^(brief|triggers)\s*:\s*(.*)$", line)
+        if not m:
+            continue
+        val = m.group(2).strip().strip("'\"")
+        if m.group(1) == "brief":
+            brief = val or None
+        else:
+            trig = [t.strip() for t in re.split(r"[,，]", val) if t.strip()]
+    return brief, trig
+
+
 def scan():
     """All skills across the library + extra libs. Returns list of dicts."""
     out = []
@@ -182,6 +206,10 @@ def scan():
             out.append(rec)
     for rec in out:
         t = TRIGGERS.get(rec["name"])
+        if not t:
+            fb, ft = parse_extra(rec["skill_md"])
+            if fb or ft:
+                t = (fb or rec["description"][:60] or rec["name"], ft)
         rec["brief"] = t[0] if t else (rec["description"][:60] or rec["name"])
         rec["triggers"] = t[1] if t else []
     return out
@@ -203,7 +231,7 @@ def cmd_sync():
         f.write("\n".join(lines) + "\n")
     print(f"synced {len(recs)} skills -> {CATALOG_JSON}")
     print(f"                        -> {CATALOG_MD}")
-    missing = [r["name"] for r in recs if r["name"] not in TRIGGERS]
+    missing = [r["name"] for r in recs if not r["triggers"]]
     if missing:
         print(f"NOTE: {len(missing)} skill(s) have no curated triggers: {', '.join(missing)}")
 

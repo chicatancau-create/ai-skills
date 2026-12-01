@@ -1,6 +1,6 @@
 # 技能总索引（由 router.py sync 生成，勿手改）
 
-共 53 个技能。默认只加载 `skill-router` + `headroom`。
+共 55 个技能。默认只加载 `skill-router` + `headroom`。
 需要哪个就 **直接 read 它的 SKILL.md**，不要试图把它当工具调用。
 
 | name | 用途 | SKILL.md |
@@ -37,6 +37,7 @@
 | `landing-page-design` | 落地页/营销页完整系统：结构+转化文案+视觉令牌+动效（滚动揭示、逐词点亮） | `D:\Skills\landing-page-design\SKILL.md` |
 | `local-ai-handbook` | 本机《AI本地使用手册》检索入口（报错/乱码/超时先查） | `D:\Skills\local-ai-handbook\SKILL.md` |
 | `localstorage-data-shape-seeding` | 按真实数据形状给 localStorage 播种 | `D:\Skills\localstorage-data-shape-seeding\SKILL.md` |
+| `mode-creator` | 创造模式：把一种工作方式定制成可复用的模式技能并登记 | `D:\Skills\mode-creator\SKILL.md` |
 | `obsidian-vault-validation` | Obsidian 学习库结构/路由改动后校验 | `D:\Skills\obsidian-vault-validation\SKILL.md` |
 | `pdf` | PDF 读取/提取/合并/拆分/表单/OCR | `D:\Skills\pdf\SKILL.md` |
 | `ppt-master` | PPT 母版/批量生成与归属校验（Qoder 工具箱） | `D:\Skills\ppt-master\SKILL.md` |
@@ -48,6 +49,7 @@
 | `skill-router` | 技能总路由：判定本次任务该开哪些技能 | `D:\Skills\skill-router\SKILL.md` |
 | `spider-king` | 【仅授权目标】纯 Web 协议逆向 → 无浏览器 Python 采集器 | `D:\Skills\reverse-trace\SKILL.md` |
 | `tavily-search` | Tavily LLM 优化网页搜索 | `D:\Skills\tavily-search\SKILL.md` |
+| `team-mode` | 团队协作模式：主代理拆解→委派有边界子任务→审核证据→统一交付 | `D:\Skills\team-mode\SKILL.md` |
 | `verify-app-security-claims` | 核实应用的安全声明是否属实 | `D:\Skills\verify-app-security-claims\SKILL.md` |
 | `vision-tool` | 本地视觉：看图/识字/对比图/分析截图（牧羊人 Qwen3.5-9B） | `D:\Skills\vision-tool\SKILL.md` |
 | `visual-tool-add-section` | 给可视化工具加新板块 | `D:\Skills\visual-tool-add-section\SKILL.md` |
