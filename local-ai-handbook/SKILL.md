@@ -87,6 +87,8 @@ description: 本机（这台 Windows）《AI本地使用手册》（G:\AIrenwu\�
 | 测试断言"日志 mtime/大小不变"偶发失败，其实什么都没坏 | `踩坑-断言活文件mtime大小不变必假失败.md` |
 | CTest 全绿但构建树里仍有 LastTestsFailed.log，按它判当前红绿 | `踩坑-CTest全绿后LastTestsFailed残留致红绿误判.md`（`verified`：成功运行不清该文件;判本轮只认 stdout 与 LastTest.log mtime） |
 | grep 审查报「未实现/无白名单/死组件/行数少一」，回源码却发现都做了 | `踩坑-静态审查grep四类误报与hex无表头清单统计口径.md`（`verified`：camelCase、前导斜杠、组件自身 id、hex 无表头四类误报） |
+| 批量审文档报「路径不存在/表名不对/条数不符」，逐条回源码后大多不是错 | `踩坑-教学文档批量静态审查四类假阳性与端口路由口径.md`（`verified`：待新建、反例、`views/components` 简写、样例表被当条目四类假阳性；真错只有端口与前端路由） |
+| 前端页面打不开、地址该不该带 `#/`、路由前缀是 `/mes` 还是 `/qms` | `踩坑-教学文档批量静态审查四类假阳性与端口路由口径.md`（`verified`：真值读 `vue.config.js` 的 `devServer.port`；`sys_menu` 按父链逐层拼接，目录 path 也参与；前端路由 ≠ 后端接口前缀） |
 | 居中/留白数字假不对称，差 8px/16px 这种干净小数 | `踩坑-可见框与真实矩形差8px致留白数字假不对称.md` |
 | 杀软「断网修复」清零系统代理；判代理端口别加 -State Listen | `踩坑-杀软断网修复清零系统代理且StateListen过滤假报端口死.md` |
 | GitCode/AtomGit 令牌是否有效（存了≠有效），要零副作用活验 | `规则-GitCode令牌只读活验用api-v5用户端点.md` |
