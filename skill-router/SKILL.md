@@ -174,7 +174,7 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - **报错/超时/乱码/命令失败先查 `local-ai-handbook`**，这台机器基本都踩过并记了。
 - 逆向类技能（`spider-king`、`wechat-miniapp-reverse`）**只对已授权目标使用**。
 
-## 技能索引（53 个）
+## 技能索引（55 个）
 
 格式：`技能名` — 用途 → 目录（目录与技能名不同时才标出）
 
@@ -228,6 +228,10 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 - `obsidian-vault-validation` — Obsidian 学习库结构改动后校验
 - `diagnose-windows-sandbox-acl` — DSH 沙箱「拒绝访问/读不到/写不了」时查并修 ACL
 
+### 工作模式（说出模式名就按对应流程工作）
+- `team-mode` — **团队协作模式**：主代理拆解任务 → 委派有边界的子任务 → 审核返回的证据 → 统一交付（含任务板脚本，可接 Agent 子代理 / 团队面板 / seedmux-team / 单线程降级）
+- `mode-creator` — **创造模式**：把一种工作方式定制成新的 `<名字>-mode` 技能并自动登记到本路由
+
 ### 技能自身 / 流程
 - `requirement-translator` — 模糊口语需求 → 结构化可执行规格 → `barry-liu-888-requirement-translator`
 - `skill-creator` — 创建/更新技能的规范
@@ -254,3 +258,5 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 库里加了新技能后跑一次 `router.py sync`，它会重建 `catalog.json` 与 `CATALOG.md`。
 本文件里的索引是给人和模型看的精简版，`CATALOG.md` 是带完整路径的全量版。
 两者不一致时以 `CATALOG.md` 为准。
+不想改 `router.py` 的 `TRIGGERS` 字典时，可以在技能 frontmatter 里写单行 `brief:` 与 `triggers:`（逗号分隔），
+`sync` 会自动读取；字典里已有的条目优先。
