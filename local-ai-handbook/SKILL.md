@@ -55,6 +55,7 @@ description: 本机（这台 Windows）《AI本地使用手册》（G:\AIrenwu\�
 
 | 症状 / 场景 | 记录 |
 |---|---|
+| Electron 后台降频验收时，只读状态已隐藏但 DOM/CSS/广播没切换；或外部 show 后仍不恢复 | `03-通用/03-调试与验证/经验-Electron前后台切换验收要走应用自身事件与单实例恢复.md`（`verified`：Win32 `ShowWindow` 不保证 Electron `hide/minimize/restore` 事件；改用应用自身 `minimizeWindow()`，同 profile 第二次启动走 `second-instance → focusMainWindow()`；主时钟降频外还要查切歌交接时钟） |
 | 内联命令里 `$_`、`$变量`、反斜杠被吞，报错词风马牛不相及 | `踩坑-Bash内联传参吞PowerShell变量与反斜杠.md` |
 | 文本里的 Windows 路径"少了反斜杠"、内容莫名断行、肉眼正常但 grep 不中；文件疑似含不可见控制字符 | `踩坑-Bash内联传参吞PowerShell变量与反斜杠.md`（2026-11-15 追加节：反斜杠被压单后 Python 按八进制转义消费 `\202`/`\01`/`\02`、`\n` 当换行 → 静默写出 U+0082/U+0001/U+0002；只有 `repr()` 或按码点正则能发现；**修复用的正确字符串同样会被吃**，改文件须备份 + 匹配数断言 + 写盘后复检） |
 | 写文件被拒（`[sandbox: file access denied]` / 拒绝访问），或改写带 BOM 的文件后 BOM 丢失 | `03-通用/03-调试与验证/踩坑-沙箱只放行工作区致写E盘被拒且write会抹掉源码BOM.md`（`verified`：BOM 丢失与沙箱拒写均已实测；拒写不限 E 盘，工作区外一律拒；2026-11-13 由收件箱移入正式分类） |
