@@ -298,30 +298,22 @@ def cmd_hook() -> int:
     _save_state(state)
 
     # 上限兜底
+    limit_hit = None
     if rounds > max_rounds:
+        limit_hit = f"达到轮数上限 {max_rounds}"
+    elif (now - started) > max_hours * 3600:
+        limit_hit = f"达到时长上限 {max_hours:g} 小时"
+
+    if limit_hit:
+        # 到上限：钩子自己生成部分完成报告并放行（agent 无法执行工作区外脚本）
         state["status"] = "blocked"
-        state["blocked_reason"] = f"达到轮数上限 {max_rounds}"
+        state["blocked_reason"] = limit_hit
+        report = _write_report(state, f"目标未在限制内完成（{limit_hit}），已尽力推进。", partial=True)
+        state["report"] = str(report)
         _save_state(state)
-        _log(f"rounds 超限 {rounds}>{max_rounds}，放行")
+        _log(f"{limit_hit}，自动生成部分报告 -> {report}")
         print(json.dumps({
-            "systemMessage": (
-                f"[GOAL MODE] Reached the round limit ({max_rounds}). Stop looping now. "
-                f'Run: "{PYTHON}" "{HOOK_SCRIPT}" complete --partial --summary "..." '
-                "to write the partial summary report."
-            ),
-        }, ensure_ascii=True))
-        return 0
-    if (now - started) > max_hours * 3600:
-        state["status"] = "blocked"
-        state["blocked_reason"] = f"达到时长上限 {max_hours} 小时"
-        _save_state(state)
-        _log(f"时长超限 {max_hours}h，放行")
-        print(json.dumps({
-            "systemMessage": (
-                f"[GOAL MODE] Reached the time limit ({max_hours:g}h). Stop looping now. "
-                f'Run: "{PYTHON}" "{HOOK_SCRIPT}" complete --partial --summary "..." '
-                "to write the partial summary report."
-            ),
+            "systemMessage": f"[GOAL MODE] {limit_hit}. Partial summary report written to: {report}",
         }, ensure_ascii=True))
         return 0
 

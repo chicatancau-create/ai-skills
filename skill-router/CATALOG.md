@@ -32,6 +32,7 @@
 | `fs-testing` | 阶段5 测试规范 | `D:\Skills\fs-testing\SKILL.md` |
 | `fullstack-dev` | 全栈后端架构与前后端联调指南 | `D:\Skills\fullstack-dev\SKILL.md` |
 | `github` | 用 gh CLI 操作 GitHub（issue/PR/CI/api） | `D:\Skills\github\SKILL.md` |
+| `goal-mode` | 目标模式：给定一个目标后持续执行到完成，中途遇到问题按最优解自动决策跳过、不向用户提问；完成后自动生成含「所采用最优解」 | `D:\Skills\goal-mode\SKILL.md` |
 | `headless-cdp-visual-acceptance` | 无头 CDP 视觉验收 | `D:\Skills\headless-cdp-visual-acceptance\SKILL.md` |
 | `headroom` | 省 token：压缩送进 LLM 的工具输出/日志/JSON | `D:\Skills\headroom\SKILL.md` |
 | `impeccable` | 高质量前端界面/海报/落地页，避免 AI 通用感 | `D:\Skills\impeccable\SKILL.md` |
@@ -50,7 +51,6 @@
 | `processon-mindmap-generator` | ProcessOn 思维导图/逻辑图/鱼骨图/时间轴/组织结构图生成（内容会发到 smart.processon.com 在线接口） | `D:\Skills\processon-mindmap-generator\SKILL.md` |
 | `qoder-toolkit` | Qoder 工具箱总入口（本机硬规则 + 路由） | `D:\Skills\qoder-toolkit\SKILL.md` |
 | `requirement-translator` | 把模糊口语需求转成结构化可执行规格 | `D:\Skills\barry-liu-888-requirement-translator\SKILL.md` |
-| `seedmux-team` | Seedmux 多 pane 协作：开 Claude/Codex/Grok/OpenCode/Kimi/agy 真实 pane 派活、收回执、圆桌讨论（需在 Seedmux 内） | `D:\Skills\seedmux-team\SKILL.md` |
 | `self-improving-agent` | 记录错误/纠正/经验，持续改进 | `D:\Skills\self-improving-agent\SKILL.md` |
 | `skill-creator` | 创建/更新技能的规范指南 | `D:\Skills\skill-creator\SKILL.md` |
 | `skill-router` | 技能总路由：判定本次任务该开哪些技能 | `D:\Skills\skill-router\SKILL.md` |
