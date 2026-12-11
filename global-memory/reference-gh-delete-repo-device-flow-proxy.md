@@ -17,7 +17,7 @@
 - 最优解：先 `ask_user_question` 确认用户「现在就点」，**再生成码**并立刻贴出，避免码白白过期。生成后后台 job 轮询，用户授权完成会通知，再执行删除。
 
 ## 删仓流程
-1. 删前 `git clone --mirror` 备份并 `git rev-parse HEAD` 验 refs（备份落 `G:\数据备份\仓库删除备份_<日期>\{name}.git`）。
+1. 删前 `git clone --mirror` 备份并 `git rev-parse HEAD` 验 refs（备份落 `G:\数据库\仓库删除备份_<日期>\{name}.git`）。
 2. 授权后 `gh repo delete chicatancau-create/{name} --yes`（rc=0）。
 3. `gh repo list --json name,visibility` 复核数量与可见性；`git ls-remote <两端URL> HEAD` 复核保留仓两端对齐。
 - 注意：删 GitHub Pages 构建产物仓（如 learning-blog-demo）会让对应 Pages 站下线，源码若在别仓则不丢，删前知会用户。

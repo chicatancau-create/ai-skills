@@ -9,7 +9,7 @@
 
 关键坑：`D:\Skills\skill-router\wire_guard.py --watch`（常驻 pythonw）技能文件变动后调 git_backup.py 自动 push，与历史重写 force-push 竞态（remote rejected）。重写后必须立刻把本地工作仓 reset 到重写 HEAD，否则守护把旧历史推回。filter-repo 会移除 origin 远端，本流程在独立 work.git 跑、用 URL 直推，工作仓远端不受影响。
 
-本轮成果：fullstack-code 217 提交手机号/邮箱 17 处→0（daf076a→500d573），ai-skills 67 提交第三方邮箱→0（caae70e→0ec3aa3），两端 HEAD 一致，WIP 14 条保留。备份 G:\AIrenwu..\G:\数据备份\历史清洗备份_2026-11-25\。
+本轮成果：fullstack-code 217 提交手机号/邮箱 17 处→0（daf076a→500d573），ai-skills 67 提交第三方邮箱→0（caae70e→0ec3aa3），两端 HEAD 一致，WIP 14 条保留。备份 G:\AIrenwu..\G:\数据库\历史清洗备份_2026-11-25\。
 
 ## 2026-11-26 复洗（上一轮 replace 文件写坏成乱码后的补救，`verified`）
 

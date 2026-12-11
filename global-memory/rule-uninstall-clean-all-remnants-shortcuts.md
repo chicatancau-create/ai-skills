@@ -13,7 +13,7 @@
 2. **数据目录**：`%APPDATA%\<appname>`、`%LOCALAPPDATA%\<appname>`、`%PROGRAMDATA%\<appname>`、安装目录本体。删前确认不是 Junction（LinkType 为空才直接删）且不被保留组件引用（grep 代码确认）。
 3. **注册表**：卸载键三处（HKCU/HKLM/WOW6432Node Uninstall）、Run 键、`HKCU\Software\<vendor>`、`HKLM\SOFTWARE\<vendor>`、App Paths。注意：被自建替代方案**复用**的键（如 voidtools\Everything 改指自建路径）属于新方案的一部分，保留。
 4. **服务 / 计划任务 / 进程**：Get-Service、Get-ScheduledTask 的 Actions Execute+Arguments 匹配、运行中进程 Path。
-5. **自己建的备份**：用户明确"删干净"时，为该软件建的配置/数据备份一并删除（先例：Super Productivity 备份、Everything-original-backup 均应用户要求删除）；删前在汇报里列明删了什么。
+5. **自己建的备份**：用户明确"删干净"时，为该软件建的配置/数据库一并删除（先例：Super Productivity 备份、Everything-original-backup 均应用户要求删除）；删前在汇报里列明删了什么。
 6. **删后复扫验收**：上述清单全部 0 命中才算完；保留组件（自建服务、其自启 vbs、计划任务）单独列明"保留原因"。
 7. 失效快捷方式（目标已不存在）直接删，不重建、不留副本（配套 feedback-no-backup-for-junk-deletes）；用户自己删的东西不默认恢复（配套 rule-user-deleted-not-auto-restore）。
 

@@ -16,6 +16,6 @@
 
 ## 本轮结果（历史快照）
 - 7 保留仓两端全公开 + HEAD 全对齐：ai-skills/ai-renwu/cc-hud/CodeWeave/fullstack-code/fullstack-study-library/folia-major(fork)。
-- GitCode qoder-toolkit 已删；GitHub 4 待删仓（mediacrawler-intel-workbench/qoder-toolkit/super-productivity/learning-blog-demo）已 mirror 备份到 G:\数据备份\仓库删除备份_2026-11-25\，因缺 delete_repo 未删，待用户授权。
+- GitCode qoder-toolkit 已删；GitHub 4 待删仓（mediacrawler-intel-workbench/qoder-toolkit/super-productivity/learning-blog-demo）已 mirror 备份到 G:\数据库\仓库删除备份_2026-11-25\，因缺 delete_repo 未删，待用户授权。
 - QoderToolkit 9 技能字节级迁 D:\Skills（web-kimi 许可泄露排除留原库），router sync 53 技能；web-taste 验 MIT 成立入库。
 - 隐私：fullstack-code register.vue + ai-skills gemini 多配置文件当前 HEAD 已脱敏；历史残留（演示手机号/第三方邮箱，非密钥）未 rewrite，flag 用户可选 history purge。
