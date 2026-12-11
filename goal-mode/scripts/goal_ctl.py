@@ -33,6 +33,65 @@ PYTHON = r"C:\Users\Admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\pyt
 HOOK_SCRIPT = Path(__file__).resolve()
 HOOK_MARKER = "goal-mode-hook"  # 用于识别我们装的钩子，便于清理
 
+# agent 无法执行工作区外的脚本，所以用「回复里写标记」的方式和钩子通信
+GOAL_DONE_MARKER = "[[GOAL_DONE]]"
+GOAL_DECISION_MARKER = "[[GOAL_DECISION]]"
+
+
+def _extract_marker_body(text: str, marker: str) -> str:
+    """取标记所在行（或其后内容）作为正文。"""
+    idx = text.find(marker)
+    if idx < 0:
+        return ""
+    body = text[idx + len(marker):].strip()
+    # 只取第一段（到空行为止），避免把整篇回复都塞进摘要
+    for sep in ("\n\n", "\r\n\r\n"):
+        if sep in body:
+            body = body.split(sep, 1)[0]
+            break
+    return body.strip()
+
+
+def _parse_kv(line: str) -> dict:
+    """解析 issue=... | solution=... | reason=... 形式。"""
+    out = {}
+    for part in line.split("|"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            out[k.strip().lower()] = v.strip()
+    return out
+
+
+def _harvest_decisions(state: dict, text: str) -> int:
+    """从最后一条回复里抓取所有 GOAL_DECISION 标记行，去重入库。"""
+    if not text or GOAL_DECISION_MARKER not in text:
+        return 0
+    decisions = state.setdefault("decisions", [])
+    seen = {(d.get("issue", ""), d.get("solution", "")) for d in decisions}
+    added = 0
+    for line in text.splitlines():
+        if GOAL_DECISION_MARKER not in line:
+            continue
+        kv = _parse_kv(line.split(GOAL_DECISION_MARKER, 1)[1])
+        issue = kv.get("issue", "")
+        solution = kv.get("solution", "")
+        if not issue or not solution:
+            continue
+        if (issue, solution) in seen:
+            continue
+        decisions.append({
+            "issue": issue,
+            "solution": solution,
+            "reason": kv.get("reason", ""),
+            "at": _now_iso(),
+        })
+        seen.add((issue, solution))
+        added += 1
+    if added:
+        _save_state(state)
+        _log(f"抓取到 {added} 条决策")
+    return added
+
 
 # ---------------------------------------------------------------- 基础工具
 
@@ -98,16 +157,22 @@ def _log(msg: str) -> None:
 # ---------------------------------------------------------------- Stop 钩子
 
 def _hook_command() -> str:
-    return (
-        f'"{PYTHON}" "{HOOK_SCRIPT}" hook'
-        f' # {HOOK_MARKER}'
-    )
+    """钩子命令。
+
+    用 .cmd 包装器而不是直接调 python：PowerShell 解析带引号+中文的复合命令时
+    会把 `#` 之后当注释、并可能按 GBK 误解码，导致钩子报错。
+    .cmd 由 cmd.exe 执行，参数和编码都稳定。
+    """
+    wrapper = HOOK_SCRIPT.with_name("goal-hook.cmd")
+    # 本机 git bash 不可用，钩子默认由 PowerShell 执行；
+    # PowerShell 里直接写带引号的路径只会打印字符串，必须用调用运算符 &
+    return f'& "{wrapper}"'
 
 
 def _is_our_hook(entry: dict) -> bool:
     for h in entry.get("hooks", []) or []:
         cmd = str(h.get("command", ""))
-        if HOOK_MARKER in cmd:
+        if HOOK_MARKER in cmd or "goal-hook.cmd" in cmd or "goal_ctl.py" in cmd:
             return True
     return False
 
@@ -136,7 +201,6 @@ def install_hook() -> Path:
                     "type": "command",
                     "command": _hook_command(),
                     "timeout": 30,
-                    "shell": "powershell",
                 }
             ]
         }
@@ -173,6 +237,13 @@ def cmd_hook() -> int:
     返回 0 并打印 {"decision":"block","reason":...} 表示：目标没完成，继续干。
     什么都不打印（或打印 {}）表示放行。
     """
+    # 钩子输出必须按 UTF-8 写出，否则客户端按系统代码页解码会乱码。
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
     raw = sys.stdin.read() if not sys.stdin.isatty() else ""
     payload = {}
     if raw.strip():
@@ -182,6 +253,7 @@ def cmd_hook() -> int:
             payload = {}
 
     session_id = payload.get("session_id") or payload.get("threadId") or ""
+    last_msg = payload.get("last_assistant_message") or ""
 
     state = _load_state()
     if not state or state.get("status") != "running":
@@ -193,8 +265,26 @@ def cmd_hook() -> int:
         _log(f"session 不匹配（bound={bound[:8]} got={session_id[:8]}），放行")
         return 0
 
-    # 完成信号：只要 agent 调用过 complete，状态就不是 running，已在上方放行。
-    # 注意：不要因 stop_hook_active=true 就放行——那会让循环只重试一次就失效。
+    # 完成信号：agent 无法执行 D 盘脚本（沙箱只允许工作区），
+    # 所以改成让它在最后一条消息里输出标记，由钩子解析并自动收尾。
+    if GOAL_DONE_MARKER in last_msg:
+        summary = _extract_marker_body(last_msg, GOAL_DONE_MARKER)
+        report = _write_report(state, summary, partial=False)
+        state["status"] = "done"
+        state["completed_at"] = _now_iso()
+        state["report"] = str(report)
+        state["summary"] = summary
+        _save_state(state)
+        _log(f"检测到完成标记，生成报告 -> {report}")
+        print(json.dumps({
+            "systemMessage": f"[GOAL MODE] Goal complete. Summary report written to: {report}",
+        }, ensure_ascii=True))
+        return 0
+
+    # 决策标记：解析所有 [[GOAL_DECISION]] 行，自动入库（agent 无需执行命令）。
+    _harvest_decisions(state, last_msg)
+
+    # 不要因 stop_hook_active=true 就放行——那会让循环只重试一次就失效。
     # 死循环由下面的 max_rounds / max_hours 兜底。
 
     now = time.time()
@@ -214,8 +304,12 @@ def cmd_hook() -> int:
         _save_state(state)
         _log(f"rounds 超限 {rounds}>{max_rounds}，放行")
         print(json.dumps({
-            "systemMessage": f"目标模式：已达轮数上限 {max_rounds}，停止继续执行。请按「部分完成」生成总结报告。",
-        }, ensure_ascii=False))
+            "systemMessage": (
+                f"[GOAL MODE] Reached the round limit ({max_rounds}). Stop looping now. "
+                f'Run: "{PYTHON}" "{HOOK_SCRIPT}" complete --partial --summary "..." '
+                "to write the partial summary report."
+            ),
+        }, ensure_ascii=True))
         return 0
     if (now - started) > max_hours * 3600:
         state["status"] = "blocked"
@@ -223,30 +317,43 @@ def cmd_hook() -> int:
         _save_state(state)
         _log(f"时长超限 {max_hours}h，放行")
         print(json.dumps({
-            "systemMessage": f"目标模式：已达时长上限 {max_hours} 小时，停止继续执行。请按「部分完成」生成总结报告。",
-        }, ensure_ascii=False))
+            "systemMessage": (
+                f"[GOAL MODE] Reached the time limit ({max_hours:g}h). Stop looping now. "
+                f'Run: "{PYTHON}" "{HOOK_SCRIPT}" complete --partial --summary "..." '
+                "to write the partial summary report."
+            ),
+        }, ensure_ascii=True))
         return 0
 
     objective = state.get("objective", "")
     decisions = state.get("decisions", [])
     dec_hint = ""
     if decisions:
-        dec_hint = "\n\n你目前已记录的决策（继续遵守，不要重复纠结）：\n" + "\n".join(
-            f"- 问题：{d.get('issue','')} → 处理：{d.get('solution','')}" for d in decisions[-8:]
+        dec_hint = "\nRecorded decisions (keep honoring these):\n" + "\n".join(
+            f"- issue: {d.get('issue','')} -> handling: {d.get('solution','')}" for d in decisions[-8:]
         )
 
     reason = (
-        "【目标模式】目标尚未完成，禁止结束回合，继续执行。\n\n"
-        f"目标：{objective}\n"
-        f"当前第 {rounds} 轮（上限 {max_rounds} 轮 / {max_hours:g} 小时）。\n"
-        "要求：\n"
-        "1. 遇到任何问题（缺信息/报错/歧义/方案选择）按最优解自行处理，不要问用户；\n"
-        "2. 每次处理完用 goal_ctl.py decision 记录问题与方案；\n"
-        "3. 全部完成后执行 goal_ctl.py complete 生成总结报告，才能结束。\n"
-        "如果确实无法推进，记录受阻原因后跳过该项，继续做其余部分。"
+        "[GOAL MODE] The goal is NOT complete. Do NOT end the turn. Keep working.\n\n"
+        f"Objective: {objective}\n"
+        f"Round {rounds} (limit {max_rounds} rounds / {max_hours:g} hours).\n\n"
+        "Rules:\n"
+        "1. For ANY problem (missing info, error, ambiguity, multiple options), decide by the "
+        "best available solution yourself. Do NOT ask the user.\n"
+        "2. When you make such a decision, write ONE line in your reply (plain text, no tools):\n"
+        f"   {GOAL_DECISION_MARKER} issue=... | solution=... | reason=...\n"
+        "   (The hook reads this automatically. Do NOT try to run any goal_ctl.py command -\n"
+        "   the sandbox may block paths outside the workspace.)\n"
+        "3. Only when the objective is FULLY done, write ONE line in your reply:\n"
+        f"   {GOAL_DONE_MARKER} <one-paragraph summary of the final result>\n"
+        "   (The hook detects this, writes the summary report, and lets the turn end.)\n"
+        "If a step is truly impossible, write a GOAL_DECISION line noting the blocker, skip it, "
+        "and continue with the rest. Do not stop to ask.\n"
         f"{dec_hint}"
     )
-    print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
+    # 关键：用 ensure_ascii=True。钩子输出会被按系统代码页解码，
+    # 直接输出中文会变成乱码，模型读不懂。
+    print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=True))
     return 0
 
 
