@@ -55,6 +55,7 @@ description: 本机（这台 Windows）《AI本地使用手册》（G:\AIrenwu\�
 
 | 症状 / 场景 | 记录 |
 |---|---|
+| CC-Haha 桌面端「AI 一直复读同一段话」像死循环，连续十几轮「本次改了什么：无」 | `03-通用/03-调试与验证/踩坑-CC-Haha后台任务通知积压回放被误判为死循环.md`（`verified`：不是死循环，是同会话 20+ 个 `run_in_background` 后台 Bash 的 `<task-notification>` 在消息队列积压，主任务收尾后集中回放 15 条，每条逼模型回一轮；判据＝会话 JSONL 的 `queue-operation` 出队集中在收尾之后 + `task-id` 大量重复（40 次/24 唯一/16 个各 2 次）。三条只读排除：`settings.json` 的 `hooks` 空＝非 Stop 钩子、`scheduled_tasks.json` 的 `tasks` 空＝非定时任务、`D:\AI-Tool-State\goal-mode\` 空＝非目标模式。队列排空即自愈，**别杀 sidecar**。修法＝多套工程一条命令串跑不拆后台、dev server 收尾前 kill、并行控量并确认队列清空） |
 | Electron 后台降频验收时，只读状态已隐藏但 DOM/CSS/广播没切换；或外部 show 后仍不恢复 | `03-通用/03-调试与验证/经验-Electron前后台切换验收要走应用自身事件与单实例恢复.md`（`verified`：Win32 `ShowWindow` 不保证 Electron `hide/minimize/restore` 事件；改用应用自身 `minimizeWindow()`，同 profile 第二次启动走 `second-instance → focusMainWindow()`；主时钟降频外还要查切歌交接时钟） |
 | Windows 盘符根莫名出现 `home`/`usr`/`tmp`/`var` 目录且持续增长；Java/Spring Boot 日志跑到 `X:\home\ruoyi\logs` | `03-通用/03-调试与验证/踩坑-Windows下Java写死Unix绝对路径致日志落到盘符根目录.md`（`verified`：logback `log.path=/home/ruoyi/logs` 写死 Unix 绝对路径，Windows 把 `/` 开头解析成「当前盘符根 + 剩余路径」，不报错不提示；判据＝`grep -rn 'value="/'` 扫配置；改 jar 必须改 `BOOT-INF/classes/*.xml`，只改源码不生效；删日志目录前先 `jps -l -v` 停 java 进程） |
 | 内联命令里 `$_`、`$变量`、反斜杠被吞，报错词风马牛不相及 | `踩坑-Bash内联传参吞PowerShell变量与反斜杠.md` |
