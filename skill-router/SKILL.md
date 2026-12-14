@@ -96,10 +96,10 @@ python D:\Skills\skill-router\ops.py backup    # git 备份状态（backup now �
 
 ### 两个常驻守护（登录即起，20 秒一轮，不用管）
 
-- **`wire_guard.py --watch`**：**cc-switch 每次 attach/detach 都会重写客户端 BASE_URL**，
-  把 8787 改回 15721，headroom 从此被静默绕过（不报错、只是不再省 token）。
-  守护自动接回。规则：**仅当 cc-switch 处于 proxy+attached 才动**；
-  用户主动切 direct 一律不碰；写前必验 8787 `/health`=200，否则不接（免得把 Agent 打进黑洞）。
+- **`wire_guard.py --watch`**（2026-12-13 重构）：一个 tick 做三件事——
+  ① 调 `skill_shield` 做技能库镜像保护；② 调 `git_backup` 做技能库 git 自动备份（10 分钟去抖，仅真有改动时推）；
+  ③ 做 proxy_guard 心跳看门狗（心跳 >180s 未更新就经启动 vbs 重拉）。
+  早期兼做的「cc-switch headroom 链路守卫」随 cc-switch 弃用、客户端改 cc-haha+magpie 已删除。
   日志 `D:\AI-Tool-State\wire-guard\guard.log`。
 - **`skill_shield.py`**（被守护每轮调用）：库文件丢了从 **`D:\Skills-mirror`** 还原，
   窗口联接丢了重建。**从不删除、从不覆盖非空库文件**。日志同目录 `shield.log`。

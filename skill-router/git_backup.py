@@ -29,7 +29,7 @@ REPOS = [(r"D:\Skills", "ai-skills"), (r"D:\QoderToolkit", "qoder-toolkit")]
 REMOTES = ["origin", "gitcode"]
 STATE = r"D:\AI-Tool-State\git-backup"
 LOG = os.path.join(STATE, "backup.log")
-MIN_INTERVAL = 600          # seconds between automatic attempts
+MIN_INTERVAL = 86400        # seconds between automatic attempts（2026-12-13 由 600s/10分钟 改为 86400s/1天）
 EXCLUDED = {
     "ai-skills": {"docx", "pdf", "pptx", "xlsx", "reverse-trace",
                   "reverse-wechat-miniapp", "webapp-building",

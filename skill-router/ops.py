@@ -202,9 +202,9 @@ def cmd_savings():
 
 
 def cmd_guard(fix=False):
-    """cc-switch rewrites BASE_URL on every attach/detach, silently bypassing
-    headroom.  The guard re-asserts the hop (only while cc-switch is in proxy
-    mode, and only when headroom is healthy)."""
+    """总守护状态：跑 wire_guard 一次只读报告 + 查 pythonw 常驻进程 + 看 guard.log。
+    2026-12-13 起 wire_guard 已重构为「技能库镜像保护 / git 备份 / proxy 看门狗」三职责，
+    不再做 cc-switch headroom 守卫。"""
     g = os.path.join(os.path.dirname(ROUTER), "wire_guard.py")
     print(run([PY, g, "--once" if fix else "--status"], 180))
     import subprocess
