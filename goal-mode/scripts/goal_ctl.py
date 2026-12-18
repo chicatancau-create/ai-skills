@@ -164,9 +164,10 @@ def _hook_command() -> str:
     .cmd 由 cmd.exe 执行，参数和编码都稳定。
     """
     wrapper = HOOK_SCRIPT.with_name("goal-hook.cmd")
-    # 本机 git bash 不可用，钩子默认由 PowerShell 执行；
-    # PowerShell 里直接写带引号的路径只会打印字符串，必须用调用运算符 &
-    return f'& "{wrapper}"'
+    # cc-haha 在 Windows 上经 bash（/usr/bin/bash -c）执行 Stop 钩子：
+    # PowerShell 写法 `& "..."` 在 bash 下报 syntax error near unexpected token `&'。
+    # 用 `cmd.exe //c`（注意不是 /c：Git Bash/MSYS 会把 /c 转成 C:\）实测可用。
+    return f'cmd.exe //c "{wrapper}"'
 
 
 def _is_our_hook(entry: dict) -> bool:
@@ -259,8 +260,15 @@ def cmd_hook() -> int:
     if not state or state.get("status") != "running":
         return 0  # 没有进行中的目标，放行
 
-    # 按会话绑定：只拦启动目标模式的那个会话
+    # 按会话绑定：只拦启动目标模式的那个会话。
+    # start 时没取到会话 id（session_id 为空）时，第一次收到 Stop 的会话自动绑定，
+    # 避免空绑定把所有会话都拦住。
     bound = state.get("session_id")
+    if not bound and session_id:
+        state["session_id"] = session_id
+        _save_state(state)
+        bound = session_id
+        _log(f"自动绑定会话 -> {session_id[:8]}")
     if bound and session_id and bound != session_id:
         _log(f"session 不匹配（bound={bound[:8]} got={session_id[:8]}），放行")
         return 0
