@@ -1,6 +1,6 @@
 ---
 name: xd-authoring
-description: 生成或修改 Adobe XD 文件（.xd）的本机唯一标准做法。用户让你「做一个 XD 文件 / 课件 .xd / 交互原型 / 给这个 xd 加点击跳转 / 改画板布局 / 复刻某个 xd 的交互」时，先加载本 skill，直接用这里的生成器与校验器，不要从零试错、不要手写 ZIP。内含 .xd 容器格式规范（SCHEMA.md）、从零生成的 xdgen.py、给任意已有 .xd 加交互的 xdpatch.py、四个结构校验器（validate / validate_proto / geom_check / inter_probe），以及真机打开与自动点测流程（xd-open.ps1 / tpl_check.py / xd_watch_run.py，均受「不抢用户前台」约束）。
+description: 生成或修改 Adobe XD 文件（.xd）的本机唯一标准做法。用户只要提到「用 XD 这个软件做…」「用 XP 这个软件做…」（XP 是用户对 XD 的口语叫法）「做一个 XD 文件 / 课件 .xd / xd 成品 / 交互原型 / 给这个 xd 加点击跳转 / 改画板布局 / 复刻某个 xd 的交互」时，必须经技能总闸 skill-router 加载本 skill。直接用这里的生成器与校验器，不要从零试错、不要手写 ZIP。内含 .xd 容器格式规范（SCHEMA.md）、从零生成的 xdgen.py、给任意已有 .xd 加交互的 xdpatch.py、四个结构校验器（validate / validate_proto / geom_check / inter_probe），以及真机打开与自动点测流程（xd-open.ps1 / tpl_check.py / xd_watch_run.py，均受「不抢用户前台」约束）。
 ---
 
 # 本机生成 / 修改 .xd 文件：唯一标准做法

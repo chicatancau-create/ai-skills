@@ -239,7 +239,7 @@ headroom install apply --preset persistent-task --runtime python --scope user \
 ### 本机运维 / 环境
 - `local-ai-handbook` — 《AI本地使用手册》检索入口（报错/乱码/超时/提权/路由先查；**视频剪辑/CapCut/配音/字幕的本机流程与踩坑也在这里**）
 - `windows-gui-control` — 操控 GUI（截图/点按钮/快捷键），**不抢用户前台**（CapCut 是 CEF 渲染，截图全黑、UIA 0 元素，只能做到打开/定位窗口）
-- `xd-authoring` — 生成/修改 Adobe XD .xd 与交互
+- `xd-authoring` — 生成/修改 Adobe XD .xd 与交互；**用户说「用 XD 这个软件做…」「用 XP 这个软件做…」（XP = XD 的口语叫法）或「做 xd 成品」时启用本技能**
 - `vision-tool` — 本地视觉：看图/识字/对比图/分析截图
 - `obsidian-vault-validation` — Obsidian 学习库结构改动后校验
 - `diagnose-windows-sandbox-acl` — DSH 沙箱「拒绝访问/读不到/写不了」时查并修 ACL

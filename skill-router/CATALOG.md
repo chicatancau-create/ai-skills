@@ -65,5 +65,5 @@
 | `webapp-building` | Kimi 前端设计与实现默认入口（复杂 UI/状态） | `D:\Skills\webapp-building\SKILL.md` |
 | `wechat-miniapp-reverse` | 【仅授权目标】微信小程序/WMPF 逆向调试 | `D:\Skills\reverse-wechat-miniapp\SKILL.md` |
 | `windows-gui-control` | 操控 Windows GUI（截图/点按钮/快捷键），不抢用户前台 | `D:\Skills\windows-gui-control\SKILL.md` |
-| `xd-authoring` | 生成/修改 Adobe XD .xd 文件与交互 | `D:\Skills\xd-authoring\SKILL.md` |
+| `xd-authoring` | 生成/修改 Adobe XD .xd 文件与交互（用户说「用 XD / XP 这个软件做…」「做 xd 成品」即指本技能） | `D:\Skills\xd-authoring\SKILL.md` |
 | `xlsx` | Excel/CSV/TSV 表格读写与公式 | `D:\Skills\xlsx\SKILL.md` |
