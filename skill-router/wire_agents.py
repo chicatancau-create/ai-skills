@@ -91,7 +91,6 @@ ROOTS = [
     ("openclaw",      os.path.join(H, ".openclaw", "skills"),               "inject"),
     ("qoder",         os.path.join(H, ".qoder", "skills"),                  "inject"),
     ("qoder-cn",      os.path.join(H, ".qoder-cn", "skills"),               "inject"),
-    ("herdsman",      os.path.join(H, ".herdsman", "work", "skills"),       "inject"),
     ("dsh",           os.path.join(H, ".dsh", "skills"),                    "inject"),
     ("codex",         os.path.join(H, ".codex", "skills"),                  "inject"),
     ("cc-switch",     os.path.join(H, ".cc-switch", "skills"),              "inject"),

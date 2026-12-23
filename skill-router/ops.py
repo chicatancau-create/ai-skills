@@ -41,7 +41,6 @@ AGENT_ROOTS = {
     "codex": os.path.join(H, ".codex", "skills"),
     "qoder": os.path.join(H, ".qoder", "skills"),
     "qoder-cn": os.path.join(H, ".qoder-cn", "skills"),
-    "herdsman": os.path.join(H, ".herdsman", "work", "skills"),
     "dsh": os.path.join(H, ".dsh", "skills"),
     "cc-switch": os.path.join(H, ".cc-switch", "skills"),
 }
