@@ -180,6 +180,8 @@ description: 本机（这台 Windows）《AI本地使用手册》（G:\AIrenwu\�
 | Windows 上 `Rename-Item` 改目录报 `Access denied`、同目录子目录却能正常改名；或进程工作目录扫描无命中 | `03-通用/03-调试与验证/踩坑-Windows目录改名拒绝访问先查资源管理器窗口占用.md`（`verified` 2026-12-16：真因是资源管理器窗口停在待改名目录的子目录、持有目录句柄；用 `Shell.Application.Windows()` 看 `LocationURL`，`Navigate()` 离开后改名成功，别先杀 explorer） |
 | 想只把「本地模型」的 Claude Code 会话记录归到 `G:\本地AI工作区` 并按编程类/文学类自动分类；或问会话记录存哪、结束对话会不会自动清 | `03-通用/03-调试与验证/经验-本地模型会话记录按model字段归口到G盘本地AI工作区.md`（`verified` 2026-12-16：记录在 `<配置目录>\projects\<项目>\<sid>.jsonl`，不会因关插件/结束对话自动删；SessionEnd 钩子读 `message.model`，含 `qwen4-local` 且无云端模型名才移到 G 盘并按 cwd+首条消息关键词分编程/文学类） |
 | magpie「编辑模型」框接本地千问4 不知道怎么填；或模型最大输出 Tokens 能不能填 4096/8192 | `03-通用/03-调试与验证/经验-magpie模型编辑接本地统一入口的填法.md`（`needs-review` 2026-12-16：供应商本地部署，Base URL `http://127.0.0.1:18240/v1` + 模型代码 `qwen4-local`，API Key 与额外请求参数留空（chat_template_kwargs 是 KVMem 专用、转 Strata 可能不认，推断）；最大输出 4096 稳、上限 8192 取决于后端模式；测试前先启动引擎） |
+| 桌面随机黑一下/一卡一卡、切页面也黑一下（Wallpaper Engine 在跑） | `03-通用/03-调试与验证/踩坑-桌面随机黑闪根因是WallpaperEngine锁屏轮换与视频壁纸重绘.md`（`verified` 2026-12-23：两层根因＝WE 锁屏壁纸轮换每约 7–8 秒调 SetImageFileAsync 刷系统锁屏（关 overridelockscreen）+ 视频壁纸持续重绘（换场景类壁纸）；先停 wallpaper64 查 log.txt；切屏黑查 GameDVR_FSEBehaviorMode=2→0） |
+| DeskBox 桌面组件盒子全黑不透明 | `03-通用/03-调试与验证/踩坑-DeskBox桌面组件全黑是Acrylic合成失败改Solid.md`（`verified` 2026-12-23：桌面层多窗口 Acrylic/Mica 合成失败回退黑底；改 widgetMaterialType=Solid + widgetOpacity=0.54） |
 
 **前端**（`01-前端/07-表单与交互/`）
 
